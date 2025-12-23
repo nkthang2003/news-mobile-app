@@ -1,50 +1,172 @@
-# Welcome to your Expo app 👋
+# 📱 Mobile News Reading Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 1. Giới thiệu
 
-## Get started
+Dự án **Mobile News Reading Application** là một ứng dụng đọc báo trên thiết bị di động, được xây dựng nhằm phục vụ môn học **Lập trình di động**.
 
-1. Install dependencies
+Ứng dụng cho phép người dùng:
 
-   ```bash
-   npm install
-   ```
+- Xem tin tức theo chuyên mục
+- Đọc chi tiết bài báo
+- Tìm kiếm bài viết
+- Lưu bài báo yêu thích
+- Bình luận và theo dõi nội dung quan tâm
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 2. Công nghệ sử dụng
 
-In the output, you'll find options to open the app in a
+### Frontend (Mobile App)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **React Native** với **Expo**
+- **TypeScript**
+- **Expo Router** (Navigation)
+- **Axios** (HTTP Client)
+- **TanStack Query** (Data fetching & caching)
+- **Zustand** (State Management)
+- **react-native-render-html** (Hiển thị nội dung bài báo)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 3. Cấu trúc thư mục
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+├── app/                    # Màn hình & navigation (Expo Router)
+│   ├── (tabs)/            # Tab screens
+│   │   ├── index.tsx      # Home screen
+│   │   ├── categories.tsx # Categories screen
+│   │   ├── favorites.tsx  # Favorites screen
+│   │   └── profile.tsx    # Profile screen
+│   ├── article/[id].tsx   # Article detail screen
+│   ├── category/[id].tsx  # Category articles screen
+│   └── search.tsx         # Search screen
+├── src/
+│   ├── components/        # Các component dùng chung
+│   ├── services/          # Gọi API
+│   ├── stores/            # State management (Zustand)
+│   ├── hooks/             # Custom hooks
+│   ├── types/             # Định nghĩa TypeScript
+│   ├── utils/             # Hàm tiện ích
+│   ├── constants/         # Hằng số
+│   ├── providers/         # React providers
+│   └── data/              # Mock data
+├── constants/             # Theme constants
+├── components/            # Expo default components
+└── hooks/                 # Expo default hooks
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 4. Các chức năng chính
 
-To learn more about developing your project with Expo, look at the following resources:
+### 4.1 Trang chủ (Home)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Hiển thị danh sách bài báo mới nhất
+- Hiển thị bài viết nổi bật (Featured)
+- Lọc theo chuyên mục
+- Hỗ trợ pull-to-refresh
 
-## Join the community
+### 4.2 Chuyên mục (Categories)
 
-Join our community of developers creating universal apps.
+- Hiển thị danh sách các chuyên mục
+- Xem bài viết theo từng chuyên mục
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 4.3 Chi tiết bài báo (Article Detail)
+
+- Hiển thị nội dung đầy đủ của bài viết (HTML)
+- Hiển thị thông tin tác giả, thời gian đăng
+- Lưu bài báo vào danh sách yêu thích
+- Xem và thêm bình luận
+
+### 4.4 Tìm kiếm (Search)
+
+- Tìm kiếm bài báo theo từ khóa
+- Hiển thị kết quả tìm kiếm theo thời gian thực
+- Trending topics
+
+### 4.5 Yêu thích (Favorites)
+
+- Xem danh sách bài báo đã lưu
+- Xóa bài báo khỏi danh sách yêu thích
+
+### 4.6 Hồ sơ (Profile)
+
+- Thông tin người dùng
+- Cài đặt ứng dụng
+
+---
+
+## 5. Hướng dẫn chạy dự án
+
+### Cài đặt dependencies
+
+```bash
+npm install
+```
+
+### Chạy ứng dụng
+
+```bash
+npx expo start
+```
+
+- Mở ứng dụng **Expo Go** trên điện thoại
+- Quét QR code để chạy app
+
+### Chạy trên Android Emulator
+
+```bash
+npx expo start --android
+```
+
+### Chạy trên iOS Simulator
+
+```bash
+npx expo start --ios
+```
+
+---
+
+## 6. Cấu hình API
+
+Để kết nối với backend API, cập nhật URL trong file `src/constants/api.ts`:
+
+```typescript
+export const API_BASE_URL = "http://your-api-url/api";
+```
+
+Hoặc sử dụng biến môi trường:
+
+```bash
+EXPO_PUBLIC_API_URL=http://your-api-url/api
+```
+
+---
+
+## 7. Mô hình dữ liệu
+
+- **User**: Thông tin người dùng
+- **Article**: Bài báo
+- **Category**: Chuyên mục
+- **Author**: Tác giả
+- **FavoriteArticle**: Bài báo yêu thích
+- **Comment**: Bình luận
+
+---
+
+## 8. Hướng phát triển trong tương lai
+
+- Push notification cho tin nóng
+- Dark mode
+- Offline reading
+- Cá nhân hóa nội dung theo hành vi người dùng
+
+---
+
+## 9. Nhóm thực hiện
+
+- Số lượng thành viên: 3
+- Vai trò:
+  - Frontend Mobile
+  - Backend API
+  - CMS & Báo cáo
